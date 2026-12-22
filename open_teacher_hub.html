@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Teacher Hub</title>
+<style>
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:linear-gradient(135deg,#2563EB,#7C3AED); color:#fff; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card { background:#fff; color:#0F172A; border-radius:20px; padding:28px 22px; max-width:380px; width:100%; text-align:center; box-shadow:0 12px 32px rgba(0,0,0,.22); }
+  h1 { margin:0 0 8px; font-size:22px; }
+  p { margin:0 0 18px; color:#475569; font-size:14.5px; line-height:1.5; }
+  .btn { display:block; width:100%; padding:13px 16px; border-radius:12px; text-decoration:none; font-weight:700; margin-bottom:10px; box-sizing:border-box; }
+  .pri { background:#2563EB; color:#fff; }
+  .sec { background:#EDE9FE; color:#5B21B6; }
+  .code { display:inline-block; background:#F1F5F9; padding:4px 10px; border-radius:8px; font-weight:700; color:#2563EB; margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Teacher Hub</h1>
+  <p id="msg">Opening the Teacher Hub app…</p>
+  <div id="codeBox"></div>
+  <a id="openBtn" class="btn pri" href="#">Open in App</a>
+  <a id="dlBtn" class="btn sec" href="#">Download Teacher Hub</a>
+</div>
+<script>
+  // Replace this URL with your Play Store or APK download link
+  const DOWNLOAD_URL = "https://play.google.com/store/apps/details?id=com.teacherhub.app";
+
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get("ref") || "";
+  const pdf = params.get("pdf") || "";
+  const route = params.get("route") || "";
+
+  const qp = new URLSearchParams();
+  if (ref) qp.set("ref", ref);
+  if (pdf) qp.set("pdf", pdf);
+  if (route) qp.set("route", route);
+
+  const deepLink = "teacherhub://open" + (qp.toString() ? "?" + qp.toString() : "");
+  document.getElementById("openBtn").href = deepLink;
+  document.getElementById("dlBtn").href = DOWNLOAD_URL;
+
+  if (ref) {
+    document.getElementById("msg").textContent = "You've been invited to Teacher Hub!";
+    document.getElementById("codeBox").innerHTML = '<p>Invite code: <span class="code">' + ref.replace(/[^a-zA-Z0-9_-]/g, "") + '</span></p>';
+  }
+
+  // Try opening the installed app automatically
+  window.location.href = deepLink;
+
+  // Fallback to download page if the app is not installed
+  setTimeout(function () {
+    document.getElementById("msg").textContent = "If the app did not open, tap Download Teacher Hub below.";
+  }, 1800);
+</script>
+</body>
+</html>
